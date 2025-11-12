@@ -1,43 +1,18 @@
--- Atividade Estrutura de Banco de Dados (DDL) 
+-- Atividade Manipulação de Dados (DDL) 
 
--- CRIANDO TABELAS CLIENTES, ESTOQUE E PRODUTOS.
+-- CRIANDO SCRIPT DE INSERT
 
-CREATE DATABASE ebac; 
+INSERT INTO "store".Customer (FirstName, LastName, Email, PhoneNumber, Address, City, State, PostalCode, Country)
+VALUES
+('João', 'Silva', 'joao.silva@example.com', '(11) 91234-5678', 'Rua das Flores, 123', 'São Paulo', 'SP', '01000-000', 'Brasil'),
+('Maria', 'Oliveira', 'maria.oliveira@example.com', '(21) 99876-5432', 'Avenida Central, 456', 'Rio de Janeiro', 'RJ', '20000-000', 'Brasil');
 
-\c ebac;    
+INSERT INTO "store".Product (Name, Description, Price, SKU, Category)
+VALUES
+('Camiseta Polo', 'Camiseta polo de algodão branca', 49.90, 'CP001', 'Vestuário'),
+('Tênis Esportivo', 'Tênis para corrida em excelente estado', 199.99, 'TE002', 'Calçados');
 
-CREATE SCHEMA store; 
-
-CREATE TABLE "store".Costumer (
-    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
-    FirstName VARCHAR(50) NOT NULL,
-    LastName VARCHAR(50) NOT NULL,
-    Email VARCHAR(100) UNIQUE NOT NULL,
-    PhoneNumber VARCHAR(20),
-    Address VARCHAR(255),
-    City VARCHAR(50),
-    State VARCHAR(50),
-    PostalCode VARCHAR(20),
-    Country VARCHAR(50),
-    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-
-CREATE TABLE "store".Stock (
-    StockID INT PRIMARY KEY AUTO_INCREMENT,
-    ProductID INT NOT NULL,
-    Quantity INT NOT NULL DEFAULT 0,
-    Location VARCHAR(100),
-    LastUpdated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (ProductID) REFERENCES Product(ProductID)
-);
-
-CREATE TABLE "store".Product (
-    ProductID INT PRIMARY KEY AUTO_INCREMENT,
-    Name VARCHAR(100) NOT NULL,
-    Description TEXT,
-    Price DECIMAL(10, 2) NOT NULL,
-    SKU VARCHAR(50) UNIQUE,
-    Category VARCHAR(50),
-    CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+INSERT INTO "store".Stock (ProductID, Quantity, Location)
+VALUES
+(1, 50, 'Armazém A'),
+(2, 30, 'Armazém B');
